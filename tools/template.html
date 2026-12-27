@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceNow Request Management training</title>
+<meta name="description" content="Four hands-on use cases for learning ServiceNow catalog and request management, from easy to expert.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a6248'/%3E%3Cpath d='M4 8.5l3 3 5-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--side:#f1f5f2;--ink:#16211c;--soft:#53625a;--line:#d5ded8;--acc:#0a6248;--tint:#e3f0ea;--code:#f5f7f6;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--side:#18201c;--ink:#e6ede9;--soft:#9fb0a7;--line:#2f3b35;--acc:#6fcfa9;--tint:#1d3229;--code:#1a221e;--on:#0f1a15}}
+*{box-sizing:border-box}
+html{scroll-padding-top:48px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;display:grid;grid-template-columns:272px minmax(0,1fr)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:9}
+.side{background:var(--side);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;padding:28px 16px;overflow:auto}
+.brand{display:block;font-weight:700;line-height:1.3;color:var(--ink);text-decoration:none;padding:0 12px 20px}
+.side nav a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px}
+.side nav a:hover{background:var(--tint)}
+.side nav a[aria-current]{background:var(--acc);color:var(--on);font-weight:600}
+.side small{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+main{padding:48px 48px 96px;max-width:980px;width:100%}
+.js .page{display:none}.js .page.on{display:block}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:20em}
+h2{font-size:25px;line-height:1.25;margin:48px 0 12px;letter-spacing:-.01em}
+h3{font-size:19px;margin:36px 0 10px}
+p,li{max-width:68ch}li{margin:5px 0}
+.lead{font-size:20px;line-height:1.5;color:var(--soft)}
+.level{margin:0 0 6px;color:var(--soft);font-weight:600}
+.rows{border-top:1px solid var(--line);margin:32px 0}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:hover{background:var(--tint)}
+.big{font-size:32px;font-weight:700;color:var(--acc);line-height:1}
+.row strong{display:block;font-size:19px}.row small{color:var(--soft);font-size:15px;display:block;line-height:1.4}
+.lv{font-weight:600;color:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 28px}
+.tabs a{padding:10px 18px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current]{color:var(--acc);border-color:var(--acc)}
+.step{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin:48px 0 12px;padding-top:22px}
+.step h2{margin:0;display:flex;gap:14px;align-items:baseline}
+.num{color:var(--acc);font-variant-numeric:tabular-nums;min-width:.7em}
+.done{white-space:nowrap;font-size:16px;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+.done:has(:checked){background:var(--tint);border-color:var(--acc);font-weight:600}
+input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+.task{list-style:none;margin-left:-24px}.task label{cursor:pointer}
+.tw{overflow-x:auto;margin:16px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+th{text-align:left;background:var(--side);font-weight:600}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font:.88em ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:break-word}
+.code{position:relative;margin:16px 0 24px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:18px;overflow:auto;line-height:1.5;font-size:15px}
+pre code{background:none;padding:0}
+.copy{position:absolute;right:9px;top:9px;font:600 14px/1 inherit;font-family:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+.flow{margin:16px 0 24px;overflow-x:auto}.flow svg{width:100%;min-width:600px;display:block}
+.flow text{fill:var(--ink);font-size:13px;text-anchor:middle}.flow .n,.flow .h{font-weight:600}.flow .h,.flow .l{text-anchor:start}.flow .s{fill:var(--soft);font-size:12px}
+.b{fill:var(--bg);stroke:var(--soft)}.b.end{fill:var(--tint);stroke:var(--acc);stroke-width:2}.band{fill:var(--side);stroke:var(--line)}.ln{stroke:var(--soft);fill:none}.ah{fill:var(--soft)}
+.next{margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.next a{display:inline-block;background:var(--acc);color:var(--on);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:6px}
+@media(max-width:860px){
+body{display:block;font-size:16.5px}
+.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+.brand{padding:0 4px 10px}
+.side nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.side nav a{padding:10px 8px;font-size:15px;line-height:1.3}
+pre{padding-top:54px}main{padding:28px 18px 64px}h1{font-size:30px}h2{font-size:22px}
+.row{grid-template-columns:32px 1fr auto;padding:14px 0}
+}
+@media print{.side,.copy,.tabs,.next,.done{display:none}body{display:block}.js .page{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="side"><a class="brand" href="#start">ServiceNow Request Management training</a><nav aria-label="Course">{{NAV}}</nav></header>
+<main id="main" tabindex="-1">
+{{PAGES}}
+</main>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var KEY = 'sn-request-training', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var boxes = [].slice.call(document.querySelectorAll('input[data-k]'));
+  function counts() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var mine = boxes.filter(function (b) { return b.dataset.step === el.dataset.count; });
+      el.textContent = mine.filter(function (b) { return b.checked; }).length + ' of ' + mine.length;
+    });
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', function () {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      counts();
+    });
+  });
+  function show() {
+    var id = location.hash.slice(1);
+    if (id === 'main') { return; }
+    var target = (id && document.getElementById(id)) || document.getElementById('start');
+    var page = target.closest('.page');
+    if (!page) { return; }
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p === page); });
+    var base = page.id.replace('-build', '');
+    document.querySelectorAll('.side nav a').forEach(function (a) {
+      if (a.hash === '#' + base) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+    });
+    if (target === page) { window.scrollTo(0, 0); } else { target.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', show);
+  document.addEventListener('click', function (e) {
+    if (!e.target.matches('.copy')) { return; }
+    var btn = e.target, code = btn.parentNode.querySelector('code');
+    function say(t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, function () { say('Select and copy'); });
+    } else { say('Select and copy'); }
+  });
+  counts();
+  show();
+})();
+</script>
+</body>
+</html>

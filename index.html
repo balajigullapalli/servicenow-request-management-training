@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceNow Request Management training</title>
+<meta name="description" content="Four hands-on use cases for learning ServiceNow catalog and request management, from easy to expert.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a6248'/%3E%3Cpath d='M4 8.5l3 3 5-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--side:#f1f5f2;--ink:#16211c;--soft:#53625a;--line:#d5ded8;--acc:#0a6248;--tint:#e3f0ea;--code:#f5f7f6;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--side:#18201c;--ink:#e6ede9;--soft:#9fb0a7;--line:#2f3b35;--acc:#6fcfa9;--tint:#1d3229;--code:#1a221e;--on:#0f1a15}}
+*{box-sizing:border-box}
+html{scroll-padding-top:48px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;display:grid;grid-template-columns:272px minmax(0,1fr)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:9}
+.side{background:var(--side);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;padding:28px 16px;overflow:auto}
+.brand{display:block;font-weight:700;line-height:1.3;color:var(--ink);text-decoration:none;padding:0 12px 20px}
+.side nav a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px}
+.side nav a:hover{background:var(--tint)}
+.side nav a[aria-current]{background:var(--acc);color:var(--on);font-weight:600}
+.side small{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+main{padding:48px 48px 96px;max-width:980px;width:100%}
+.js .page{display:none}.js .page.on{display:block}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:20em}
+h2{font-size:25px;line-height:1.25;margin:48px 0 12px;letter-spacing:-.01em}
+h3{font-size:19px;margin:36px 0 10px}
+p,li{max-width:68ch}li{margin:5px 0}
+.lead{font-size:20px;line-height:1.5;color:var(--soft)}
+.level{margin:0 0 6px;color:var(--soft);font-weight:600}
+.rows{border-top:1px solid var(--line);margin:32px 0}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:hover{background:var(--tint)}
+.big{font-size:32px;font-weight:700;color:var(--acc);line-height:1}
+.row strong{display:block;font-size:19px}.row small{color:var(--soft);font-size:15px;display:block;line-height:1.4}
+.lv{font-weight:600;color:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 28px}
+.tabs a{padding:10px 18px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current]{color:var(--acc);border-color:var(--acc)}
+.step{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin:48px 0 12px;padding-top:22px}
+.step h2{margin:0;display:flex;gap:14px;align-items:baseline}
+.num{color:var(--acc);font-variant-numeric:tabular-nums;min-width:.7em}
+.done{white-space:nowrap;font-size:16px;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+.done:has(:checked){background:var(--tint);border-color:var(--acc);font-weight:600}
+input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+.task{list-style:none;margin-left:-24px}.task label{cursor:pointer}
+.tw{overflow-x:auto;margin:16px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+th{text-align:left;background:var(--side);font-weight:600}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font:.88em ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:break-word}
+.code{position:relative;margin:16px 0 24px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:18px;overflow:auto;line-height:1.5;font-size:15px}
+pre code{background:none;padding:0}
+.copy{position:absolute;right:9px;top:9px;font:600 14px/1 inherit;font-family:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+.flow{margin:16px 0 24px;overflow-x:auto}.flow svg{width:100%;min-width:600px;display:block}
+.flow text{fill:var(--ink);font-size:13px;text-anchor:middle}.flow .n,.flow .h{font-weight:600}.flow .h,.flow .l{text-anchor:start}.flow .s{fill:var(--soft);font-size:12px}
+.b{fill:var(--bg);stroke:var(--soft)}.b.end{fill:var(--tint);stroke:var(--acc);stroke-width:2}.band{fill:var(--side);stroke:var(--line)}.ln{stroke:var(--soft);fill:none}.ah{fill:var(--soft)}
+.next{margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.next a{display:inline-block;background:var(--acc);color:var(--on);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:6px}
+@media(max-width:860px){
+body{display:block;font-size:16.5px}
+.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+.brand{padding:0 4px 10px}
+.side nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.side nav a{padding:10px 8px;font-size:15px;line-height:1.3}
+pre{padding-top:54px}main{padding:28px 18px 64px}h1{font-size:30px}h2{font-size:22px}
+.row{grid-template-columns:32px 1fr auto;padding:14px 0}
+}
+@media print{.side,.copy,.tabs,.next,.done{display:none}body{display:block}.js .page{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="side"><a class="brand" href="#start">ServiceNow Request Management training</a><nav aria-label="Course"><a href="#start">Start here</a><a href="#uc1" data-uc="uc1"><span>1. Office stationery</span><small data-count="uc1"></small></a><a href="#uc2" data-uc="uc2"><span>2. Software access</span><small data-count="uc2"></small></a><a href="#uc3" data-uc="uc3"><span>3. Team equipment</span><small data-count="uc3"></small></a><a href="#uc4" data-uc="uc4"><span>4. New starter onboarding</span><small data-count="uc4"></small></a><a href="#coverage">Topics covered</a><a href="#fix">Fix problems</a></nav></header>
+<main id="main" tabindex="-1">
+<section class="page" id="start"><h1>Learn ServiceNow Request Management by building it</h1>
+<p class="lead">Four use cases, from a first catalog item to a multi-team onboarding request. Do them in order, because each one reuses records from the one before.</p>
+<nav class="rows" aria-label="Use cases"><a class="row" href="#uc1"><span class="big">1</span><span><strong>Office stationery</strong><small>Users, groups, catalog, category, containers, first flow and task</small></span><span class="lv">Easy</span></a><a class="row" href="#uc2"><span class="big">2</span><span><strong>Software access</strong><small>UI policies, client scripts, user criteria, manager approval</small></span><span class="lv">Medium</span></a><a class="row" href="#uc3"><span class="big">3</span><span><strong>Team equipment</strong><small>Multi-row variable set, script includes, GlideAjax, custom action</small></span><span class="lv">Hard</span></a><a class="row" href="#uc4"><span class="big">4</span><span><strong>New starter onboarding</strong><small>Two approvals, parallel tasks, series tasks, shared data</small></span><span class="lv">Expert</span></a></nav>
+<h2>How to work through it</h2>
+<p>Each use case has a <strong>brief</strong> and <strong>build steps</strong>. Try to build it from the brief first. Open the build steps when you are stuck, or to compare afterwards. It is finished when every acceptance test in the brief passes.</p>
+<p>Tick <strong>Done</strong> on each step as you go. Your ticks are saved in this browser only.</p>
+<h2>How a request becomes work</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Table</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog item</td>
+<td>sc_cat_item</td>
+<td>The form a user fills in</td>
+</tr>
+<tr>
+<td>Request (REQ)</td>
+<td>sc_request</td>
+<td>The whole order, like a shopping basket</td>
+</tr>
+<tr>
+<td>Requested item (RITM)</td>
+<td>sc_req_item</td>
+<td>One item in the order; holds the variables, and the flow runs on it</td>
+</tr>
+<tr>
+<td>Catalog task (SCTASK)</td>
+<td>sc_task</td>
+<td>One piece of work for one team</td>
+</tr>
+</tbody>
+</table></div>
+<p>One REQ can hold several RITMs, and one RITM can have several SCTASKs. The flow creates the approvals and the tasks.</p>
+<h2>Set up once</h2>
+<ol>
+<li>Sign up at developer.servicenow.com and request a personal developer instance. Log in often, because inactive instances are taken back.</li>
+<li>Log in as the <code>admin</code> user.</li>
+<li>Open <strong>System Update Sets &gt; Local Update Sets</strong>, select <strong>New</strong>, and name it <code>Nova Training</code>. Select <strong>Submit and Make Current</strong>.</li>
+<li>Check that the application scope is <strong>Global</strong>. All scripts here assume it.</li>
+<li>Export the update set to XML after each use case. Users and groups are data, so an update set does not include them.</li>
+</ol>
+<h2>Three habits to keep</h2>
+<ul>
+<li><strong>Open tables fast.</strong> Type the table name plus <code>.list</code> in the navigation filter, for example <code>sc_cat_item.list</code>, then press Enter. This guide uses that form because menu names differ between releases.</li>
+<li><strong>Test by impersonating.</strong> Select your profile picture, then <strong>Impersonate user</strong>, and pick the test user. Admins can see and do more than normal users, so a test run as admin proves little.</li>
+<li><strong>End impersonation before building.</strong> Select the profile picture, then <strong>End impersonation</strong>.</li>
+</ul>
+<h2>Release differences</h2>
+<p>The steps follow the Zurich and Australia releases. Two labels are different on older ones:</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>In this guide</th>
+<th>On older releases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow Studio</td>
+<td>Flow Designer</td>
+</tr>
+<tr>
+<td>Glide AJAX enabled</td>
+<td>Client callable</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="page" id="uc1"><p class="level">Use case 1 · Easy</p><h1>Office stationery</h1><nav class="tabs" aria-label="Office stationery"><a href="#uc1" aria-current="page">Brief</a><a href="#uc1-build">Build steps</a></nav><p>Any employee can order stationery from the portal, and the Facilities team delivers it. This use case also creates the users, groups, catalog and categories that the other three depend on.</p>
+<h3>Requirements</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Create the test role, groups and users listed below</td>
+<td>sys_user_role, sys_user_group, sys_user</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Create a catalog called Nova Services</td>
+<td>sc_catalog</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Create three categories in it: Office Supplies, IT Services, People Services</td>
+<td>sc_category</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Show the catalog in Service Portal</td>
+<td>Catalogs related list on the portal record</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Create the item Request Office Stationery in Office Supplies</td>
+<td>sc_cat_item</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Lay out the form in two columns, with comments across the full width</td>
+<td>Container Start, Split, End</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Create one task for Nova Facilities and close the requested item when it is done</td>
+<td>Flow, sc_req_item, sc_task</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Groups and role</h3>
+<p>Create the role <code>nova_requester</code> and add it to Nova Employees.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Role to add</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nova Employees</td>
+<td>nova_requester</td>
+<td>Can order from the catalog</td>
+</tr>
+<tr>
+<td>Nova Contractors</td>
+<td>None</td>
+<td>Blocked in use case 2</td>
+</tr>
+<tr>
+<td>Nova Managers</td>
+<td>approver_user</td>
+<td>Approve requests</td>
+</tr>
+<tr>
+<td>Nova Finance</td>
+<td>approver_user</td>
+<td>Approves high-cost requests</td>
+</tr>
+<tr>
+<td>Nova HR</td>
+<td>itil, approver_user</td>
+<td>Orders onboarding, works HR tasks</td>
+</tr>
+<tr>
+<td>Nova Security</td>
+<td>itil, approver_user</td>
+<td>Works security tasks, approves admin access</td>
+</tr>
+<tr>
+<td>Nova Facilities</td>
+<td>itil</td>
+<td>Works facilities tasks</td>
+</tr>
+<tr>
+<td>Nova App Support</td>
+<td>itil</td>
+<td>Works application tasks</td>
+</tr>
+<tr>
+<td>Nova IT Sydney</td>
+<td>itil</td>
+<td>Works Sydney IT tasks</td>
+</tr>
+<tr>
+<td>Nova IT Bengaluru</td>
+<td>itil</td>
+<td>Works Bengaluru IT tasks</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Users</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>User ID</th>
+<th>Manager</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asha Rao</td>
+<td>nova.asha</td>
+<td>None</td>
+<td>Nova Employees, Nova Managers</td>
+</tr>
+<tr>
+<td>Ben Carter</td>
+<td>nova.ben</td>
+<td>Asha Rao</td>
+<td>Nova Employees</td>
+</tr>
+<tr>
+<td>Chen Li</td>
+<td>nova.chen</td>
+<td>Asha Rao</td>
+<td>Nova Contractors</td>
+</tr>
+<tr>
+<td>Dana Ortiz</td>
+<td>nova.dana</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova Contractors</td>
+</tr>
+<tr>
+<td>Maya Singh</td>
+<td>nova.maya</td>
+<td>Asha Rao</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Farid Khan</td>
+<td>nova.farid</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova Facilities</td>
+</tr>
+<tr>
+<td>Grace Lee</td>
+<td>nova.grace</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova App Support</td>
+</tr>
+<tr>
+<td>Sam Reed</td>
+<td>nova.sam</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova Security</td>
+</tr>
+<tr>
+<td>Tom Walsh</td>
+<td>nova.tom</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova IT Sydney</td>
+</tr>
+<tr>
+<td>Priya Nair</td>
+<td>nova.priya</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova IT Bengaluru</td>
+</tr>
+<tr>
+<td>Ivan Petrov</td>
+<td>nova.ivan</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova Finance</td>
+</tr>
+<tr>
+<td>Hana Sato</td>
+<td>nova.hana</td>
+<td>Asha Rao</td>
+<td>Nova Employees, Nova HR</td>
+</tr>
+</tbody>
+</table></div>
+<p>Give every user a department, for example IT, Finance or HR. Use case 3 displays it.</p>
+<h3>Variables</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Container Start</td>
+<td>Order details</td>
+<td>order_start</td>
+<td>No</td>
+<td>Layout: 2 columns wide</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Requested For</td>
+<td>Requested for</td>
+<td>requested_for</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>120</td>
+<td>Select Box</td>
+<td>Stationery item</td>
+<td>stationery_item</td>
+<td>Yes</td>
+<td>notebook, pens, stapler, whiteboard_kit</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Container Split</td>
+<td></td>
+<td>order_split</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>140</td>
+<td>Single Line Text</td>
+<td>Quantity</td>
+<td>quantity</td>
+<td>Yes</td>
+<td>Validation: Number</td>
+</tr>
+<tr>
+<td>150</td>
+<td>Select Box</td>
+<td>Deliver to office</td>
+<td>delivery_office</td>
+<td>Yes</td>
+<td>sydney, bengaluru</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Container End</td>
+<td></td>
+<td>order_end</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>200</td>
+<td>Multi Line Text</td>
+<td>Comments</td>
+<td>comments_text</td>
+<td>No</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Acceptance tests</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Run as</th>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-A</td>
+<td>Ben Carter</td>
+<td>Open <code>/sp</code>, choose Nova Services, then Office Supplies</td>
+<td>The item is listed and the form shows two columns</td>
+</tr>
+<tr>
+<td>1-B</td>
+<td>Ben Carter</td>
+<td>Submit 5 notebooks to Sydney</td>
+<td>One REQ and one RITM are created</td>
+</tr>
+<tr>
+<td>1-C</td>
+<td>Farid Khan</td>
+<td>Open the catalog task</td>
+<td>It is assigned to Nova Facilities and shows the variables</td>
+</tr>
+<tr>
+<td>1-D</td>
+<td>Farid Khan</td>
+<td>Close the task as Closed Complete</td>
+<td>The RITM becomes Closed Complete</td>
+</tr>
+<tr>
+<td>1-E</td>
+<td>Ben Carter</td>
+<td>Type “five” as the quantity</td>
+<td>The form refuses to submit</td>
+</tr>
+</tbody>
+</table></div>
+<p class="next"><a href="#uc1-build">Open the build steps</a></p></section>
+<section class="page" id="uc1-build"><p class="level">Use case 1 · Easy</p><h1>Office stationery</h1><nav class="tabs" aria-label="Office stationery"><a href="#uc1">Brief</a><a href="#uc1-build" aria-current="page">Build steps</a></nav><p>By the end, Ben can order stationery from the portal and Farid can close the task. Take names and values from use case 1 in the <a href="#uc1">brief</a>.</p>
+<div class="step" id="uc1-step1"><h2><span class="num">1</span>Create the role and groups</h2><label class="done"><input type="checkbox" data-k="uc1-s1" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <code>sys_user_role.list</code> and select <strong>New</strong>. Enter the name <code>nova_requester</code> and submit.</li>
+<li>Open <code>sys_user_group.list</code> and select <strong>New</strong>. Enter the name <code>Nova Employees</code> and submit.</li>
+<li>Open the group again. In the <strong>Roles</strong> related list, select <strong>Edit</strong>, move <code>nova_requester</code> to the right, and save.</li>
+<li>Repeat for the other nine groups, adding the roles in the brief.</li>
+</ol>
+<p>Roles go on groups, not on users. When someone changes team, you change only their group.</p>
+<div class="step" id="uc1-step2"><h2><span class="num">2</span>Create the users</h2><label class="done"><input type="checkbox" data-k="uc1-s2" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <code>sys_user.list</code> and select <strong>New</strong>.</li>
+<li>Create Asha Rao first, because she is everyone’s manager. Fill in <strong>User ID</strong>, <strong>First name</strong>, <strong>Last name</strong> and <strong>Department</strong>, then submit.</li>
+<li>Create the other eleven users the same way, with <strong>Manager</strong> set to Asha Rao. No passwords are needed, because you will impersonate them.</li>
+<li>Open each group. In the <strong>Group Members</strong> related list, select <strong>Edit</strong> and add its members from the brief.</li>
+</ol>
+<p><strong>Check:</strong> open Ben Carter. His Roles related list shows <code>nova_requester</code>, inherited from the group.</p>
+<div class="step" id="uc1-step3"><h2><span class="num">3</span>Create the catalog and categories</h2><label class="done"><input type="checkbox" data-k="uc1-s3" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <code>sc_catalog.list</code> and select <strong>New</strong>. Enter the title <code>Nova Services</code>, tick <strong>Active</strong>, and submit.</li>
+<li>Open <code>sc_category.list</code> and select <strong>New</strong>. Enter the title <code>Office Supplies</code>, set <strong>Catalog</strong> to Nova Services, tick <strong>Active</strong>, and submit.</li>
+<li>Repeat for <code>IT Services</code> and <code>People Services</code>.</li>
+</ol>
+<div class="step" id="uc1-step4"><h2><span class="num">4</span>Show the catalog in the portal</h2><label class="done"><input type="checkbox" data-k="uc1-s4" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <strong>Service Portal &gt; Portals</strong> and open the record whose URL suffix is <code>sp</code>.</li>
+<li>In the <strong>Catalogs</strong> related list, select <strong>Edit</strong> (or <strong>New</strong>) and add Nova Services.</li>
+<li>Save.</li>
+</ol>
+<p>A new catalog does not appear in this portal until it is in that list. Employee Center (<code>/esc</code>) works differently: it finds items through topics.</p>
+<div class="step" id="uc1-step5"><h2><span class="num">5</span>Create the catalog item</h2><label class="done"><input type="checkbox" data-k="uc1-s5" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <code>sc_cat_item.list</code> and select <strong>New</strong>.</li>
+<li>Fill in the form:
+<ul>
+<li><strong>Name:</strong> Request Office Stationery</li>
+<li><strong>Catalogs:</strong> Nova Services</li>
+<li><strong>Category:</strong> Office Supplies</li>
+<li><strong>Short description:</strong> Order pens, notebooks and other supplies</li>
+<li><strong>Price:</strong> leave empty</li>
+</ul>
+</li>
+<li>Right-click the header and select <strong>Save</strong>, so you stay on the record and the related lists appear.</li>
+</ol>
+<div class="step" id="uc1-step6"><h2><span class="num">6</span>Add the variables</h2><label class="done"><input type="checkbox" data-k="uc1-s6" data-step="uc1"> Done</label></div>
+<ol>
+<li>In the <strong>Variables</strong> related list, select <strong>New</strong>.</li>
+<li>Create the container start: <strong>Type</strong> Container Start, <strong>Order</strong> 100, <strong>Question</strong> Order details, <strong>Name</strong> order_start. Choose the layout <strong>2 Columns Wide, one side, then the other</strong>, and tick <strong>Display title</strong>.</li>
+<li>Create the remaining variables in the brief’s order. Set <strong>Type</strong> first, because it changes the other fields.</li>
+<li>For each Select Box, save it, then add its options in the <strong>Question Choices</strong> related list. Use a readable <strong>Text</strong> (Notebook) and the exact <strong>Value</strong> from the brief (notebook).</li>
+<li>For Quantity, open <strong>Type Specifications</strong> and set <strong>Validation Regex</strong> to Number.</li>
+<li>Select <strong>Try It</strong> on the item to preview the form.</li>
+</ol>
+<p>Scripts and flows use the <strong>Name</strong> and the choice <strong>Value</strong>, never the labels. Do not rename them after building on top of them.</p>
+<p><strong>Check:</strong> Requested for and Stationery item are on the left, Quantity and Office on the right, and Comments spans the full width below.</p>
+<div class="step" id="uc1-step7"><h2><span class="num">7</span>Build the flow</h2><label class="done"><input type="checkbox" data-k="uc1-s7" data-step="uc1"> Done</label></div>
+<ol>
+<li>Open <strong>Process Automation &gt; Workflow Studio</strong>. Select <strong>New &gt; Flow</strong> and name it <code>Nova - Stationery request</code>.</li>
+<li>In the flow properties, set <strong>Run As</strong> to <strong>System User</strong>. The requester has no right to create tasks, so the flow must not run as them.</li>
+<li>Under <strong>Trigger</strong>, choose <strong>Service Catalog</strong>.</li>
+<li>Add the action <strong>Create Catalog Task</strong> and set:
+<ul>
+<li><strong>Requested Item:</strong> drag the pill Trigger &gt; Requested Item Record</li>
+<li><strong>Short description:</strong> Deliver stationery</li>
+<li><strong>Fields:</strong> add Assignment group = Nova Facilities</li>
+<li><strong>Template Catalog Item:</strong> Request Office Stationery</li>
+<li><strong>Catalog Variables:</strong> move all the variables to the right</li>
+<li><strong>Wait:</strong> ticked</li>
+</ul>
+</li>
+<li>Add the action <strong>Update Record</strong>. Set <strong>Record</strong> to Trigger &gt; Requested Item Record, then set the field <strong>State</strong> to Closed Complete.</li>
+<li>Select <strong>Save</strong>, then <strong>Activate</strong>.</li>
+</ol>
+<p><strong>Wait</strong> pauses the flow until the task closes. Without it, the RITM would close straight after the task is created.</p>
+<div class="step" id="uc1-step8"><h2><span class="num">8</span>Attach the flow to the item</h2><label class="done"><input type="checkbox" data-k="uc1-s8" data-step="uc1"> Done</label></div>
+<ol>
+<li>Return to the catalog item and open the <strong>Process Engine</strong> tab.</li>
+<li>Clear <strong>Workflow</strong> if it has a value, and set <strong>Flow</strong> to Nova - Stationery request.</li>
+<li>Select <strong>Update</strong>.</li>
+</ol>
+<div class="step" id="uc1-step9"><h2><span class="num">9</span>Test</h2><label class="done"><input type="checkbox" data-k="uc1-s9" data-step="uc1"> Done</label></div>
+<ol>
+<li>Impersonate Ben Carter and open <code>/sp</code>. Select <strong>Catalog</strong>, choose <strong>Nova Services</strong>, then <strong>Office Supplies</strong>.</li>
+<li>Order 5 notebooks to Sydney and note the REQ number.</li>
+<li>End impersonation. Open <code>sc_req_item.list</code> and find the RITM. See its variables, and its task in the <strong>Catalog Tasks</strong> related list.</li>
+<li>Impersonate Farid Khan and open <code>sc_task.list</code>. Open the task, set <strong>State</strong> to Closed Complete, and update.</li>
+<li>End impersonation and reload the RITM. Its state is now Closed Complete.</li>
+<li>Run the other acceptance tests in the brief.</li>
+</ol>
+<p>To see what the flow did, open it in Workflow Studio and select <strong>Executions</strong>. Do this now while everything works, so you know what a healthy run looks like.</p>
+<p class="next"><a href="#uc2">Next: Software access</a></p></section>
+<section class="page" id="uc2"><p class="level">Use case 2 · Medium</p><h1>Software access</h1><nav class="tabs" aria-label="Software access"><a href="#uc2" aria-current="page">Brief</a><a href="#uc2-build">Build steps</a></nav><p>Employees request access to software, their manager approves, and the right team grants it. Contractors must not see the item at all.</p>
+<h3>Requirements</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Create the item Request Software Access in IT Services</td>
+<td>sc_cat_item</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>When Software type is Other, show Other details and make it mandatory</td>
+<td>Catalog UI policy</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>When Access type is Temporary, show End date and make it mandatory</td>
+<td>Catalog UI policy</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Show a message about approval when the form opens</td>
+<td>onLoad client script</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>When Software type is Developer tool, set Access type to Temporary</td>
+<td>onChange client script</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Reject an End date that is today or earlier</td>
+<td>onChange client script</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Reject a Business reason shorter than 20 characters</td>
+<td>onSubmit client script</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Available For Nova Employees, Not Available For Nova Contractors</td>
+<td>User criteria</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>The requester’s manager approves; a rejection closes the RITM with no task</td>
+<td>Ask For Approval, If, End Flow</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>Developer tool goes to Nova Security, everything else to Nova App Support</td>
+<td>If and Else flow logic</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Variables</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Requested For</td>
+<td>Requested for</td>
+<td>requested_for</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>200</td>
+<td>Select Box</td>
+<td>Software type</td>
+<td>software_type</td>
+<td>Yes</td>
+<td>business_app, developer_tool, other</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Single Line Text</td>
+<td>Software name</td>
+<td>software_name</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>400</td>
+<td>Multi Line Text</td>
+<td>Other details</td>
+<td>other_details</td>
+<td>By UI policy</td>
+<td>Hidden by default</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Multiple Choice</td>
+<td>Access type</td>
+<td>access_type</td>
+<td>Yes</td>
+<td>permanent, temporary</td>
+</tr>
+<tr>
+<td>600</td>
+<td>Date</td>
+<td>End date</td>
+<td>end_date</td>
+<td>By UI policy</td>
+<td>Hidden by default</td>
+</tr>
+<tr>
+<td>700</td>
+<td>Multi Line Text</td>
+<td>Business reason</td>
+<td>business_reason</td>
+<td>Yes</td>
+<td>At least 20 characters</td>
+</tr>
+</tbody>
+</table></div>
+<h3>User criteria results</h3>
+<p>Not Available For always wins, so Dana is blocked even though she is an employee.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Impersonate</th>
+<th>In Nova Employees</th>
+<th>In Nova Contractors</th>
+<th>Sees the item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ben Carter</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Chen Li</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Dana Ortiz</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Maya Singh</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Acceptance tests</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Run as</th>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2-A</td>
+<td>Ben, Chen, Dana, Maya</td>
+<td>Open IT Services and search for the item</td>
+<td>Only Ben finds it</td>
+</tr>
+<tr>
+<td>2-B</td>
+<td>Ben Carter</td>
+<td>Choose Other, then change to Business app</td>
+<td>Other details appears, then disappears</td>
+</tr>
+<tr>
+<td>2-C</td>
+<td>Ben Carter</td>
+<td>Choose Developer tool</td>
+<td>Access type becomes Temporary and End date appears</td>
+</tr>
+<tr>
+<td>2-D</td>
+<td>Ben Carter</td>
+<td>Enter yesterday as End date</td>
+<td>The date is cleared and an error shows</td>
+</tr>
+<tr>
+<td>2-E</td>
+<td>Ben Carter</td>
+<td>Submit with the reason “need it”</td>
+<td>The form refuses to submit</td>
+</tr>
+<tr>
+<td>2-F</td>
+<td>Asha Rao</td>
+<td>Approve a Developer tool request</td>
+<td>One task for Nova Security</td>
+</tr>
+<tr>
+<td>2-G</td>
+<td>Asha Rao</td>
+<td>Approve a Business app request</td>
+<td>One task for Nova App Support</td>
+</tr>
+<tr>
+<td>2-H</td>
+<td>Asha Rao</td>
+<td>Reject a request</td>
+<td>No task, and the RITM is Closed Incomplete</td>
+</tr>
+</tbody>
+</table></div>
+<p class="next"><a href="#uc2-build">Open the build steps</a></p></section>
+<section class="page" id="uc2-build"><p class="level">Use case 2 · Medium</p><h1>Software access</h1><nav class="tabs" aria-label="Software access"><a href="#uc2">Brief</a><a href="#uc2-build" aria-current="page">Build steps</a></nav><p>By the end, the form reacts to what the user picks, contractors cannot see it, and a manager decides whether work starts. Take names and values from use case 2 in the <a href="#uc2">brief</a>.</p>
+<div class="step" id="uc2-step1"><h2><span class="num">1</span>Create the item and variables</h2><label class="done"><input type="checkbox" data-k="uc2-s1" data-step="uc2"> Done</label></div>
+<ol>
+<li>Create the item <strong>Request Software Access</strong> in Nova Services &gt; IT Services, as in use case 1.</li>
+<li>Add the seven variables from the brief. Leave Other details and End date non-mandatory, because UI policies will control them.</li>
+</ol>
+<div class="step" id="uc2-step2"><h2><span class="num">2</span>Add the UI policies</h2><label class="done"><input type="checkbox" data-k="uc2-s2" data-step="uc2"> Done</label></div>
+<p>Use a UI policy to show, hide, lock or require a field. Use a client script only when a UI policy cannot do the job.</p>
+<ol>
+<li>On the item, open the <strong>Catalog UI Policies</strong> related list and select <strong>New</strong>.</li>
+<li>Create the first policy:
+<ul>
+<li><strong>Short description:</strong> Show Other details</li>
+<li><strong>Catalog Conditions:</strong> software_type is Other</li>
+<li><strong>Applies on a Catalog Item view:</strong> ticked</li>
+<li><strong>On load:</strong> ticked</li>
+<li><strong>Reverse if false:</strong> ticked</li>
+</ul>
+</li>
+<li>Save. In <strong>Catalog UI Policy Actions</strong>, select <strong>New</strong>. Choose other_details, set <strong>Mandatory</strong> to True and <strong>Visible</strong> to True, and tick <strong>Clear the variable value</strong> if it is shown.</li>
+<li>Create a second policy, <strong>Show End date</strong>, with the condition access_type is Temporary. Add the same kind of action for end_date.</li>
+</ol>
+<p><strong>Reverse if false</strong> does the hiding. When the condition stops being true, the field becomes hidden and optional again.</p>
+<div class="step" id="uc2-step3"><h2><span class="num">3</span>Add the client scripts</h2><label class="done"><input type="checkbox" data-k="uc2-s3" data-step="uc2"> Done</label></div>
+<p>On the item, open <strong>Catalog Client Scripts</strong> and select <strong>New</strong> for each script. Set <strong>UI Type</strong> to <strong>All</strong> every time; the default can be Desktop, which does not run in the portal.</p>
+<p><strong>Script 1.</strong> Name: Show approval message. Type: onLoad.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onLoad() {
+    g_form.addInfoMessage('Your manager approves this request before access is granted.');
+}
+</code></pre></div>
+<p><strong>Script 2.</strong> Name: Developer tools are temporary. Type: onChange. Variable: software_type.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+    g_form.hideFieldMsg('access_type', true);
+    if (newValue == 'developer_tool') {
+        g_form.setValue('access_type', 'temporary');
+        g_form.showFieldMsg('access_type', 'Developer tools need an end date.', 'info');
+    }
+}
+</code></pre></div>
+<p><strong>Script 3.</strong> Name: Check end date. Type: onChange. Variable: end_date.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+    g_form.hideFieldMsg('end_date', true);
+    // Works for the default yyyy-MM-dd date format.
+    var parts = newValue.split('-');
+    var chosen = new Date(parts[0], parts[1] - 1, parts[2]);
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (chosen &lt;= today) {
+        g_form.setValue('end_date', '');
+        g_form.showFieldMsg('end_date', 'Pick a date after today.', 'error');
+    }
+}
+</code></pre></div>
+<p><strong>Script 4.</strong> Name: Check business reason. Type: onSubmit.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onSubmit() {
+    var reason = g_form.getValue('business_reason').trim();
+    if (reason.length &lt; 20) {
+        g_form.addErrorMessage('Business reason must be at least 20 characters.');
+        return false;
+    }
+    return true;
+}
+</code></pre></div>
+<p><code>return false</code> in an onSubmit script stops the submission.</p>
+<div class="step" id="uc2-step4"><h2><span class="num">4</span>Add the user criteria</h2><label class="done"><input type="checkbox" data-k="uc2-s4" data-step="uc2"> Done</label></div>
+<ol>
+<li>Open <code>user_criteria.list</code> and select <strong>New</strong>. Enter the name <code>Nova - Employees</code>, add Nova Employees to <strong>Groups</strong>, and submit.</li>
+<li>Create <code>Nova - Contractors</code> with the group Nova Contractors.</li>
+<li>Open the item. In the <strong>Available For</strong> related list, select <strong>Edit</strong> and add Nova - Employees.</li>
+<li>In the <strong>Not Available For</strong> related list, select <strong>Edit</strong> and add Nova - Contractors.</li>
+</ol>
+<p>ServiceNow checks Not Available For first, and a match there blocks the user whatever else they match. Criteria on a category do not automatically protect the items in it, so set them on the item too.</p>
+<div class="step" id="uc2-step5"><h2><span class="num">5</span>Test the user criteria</h2><label class="done"><input type="checkbox" data-k="uc2-s5" data-step="uc2"> Done</label></div>
+<ol>
+<li>Impersonate Ben Carter, open <code>/sp</code>, and look in IT Services. The item is there.</li>
+<li>Impersonate Chen Li, then Dana Ortiz, then Maya Singh. None of them can find it, by browsing or by search.</li>
+<li>If a result is wrong, end impersonation and open <strong>Service Catalog &gt; Catalog Administration &gt; User Criteria Diagnostics</strong>. Choose the user and the item, then select <strong>Diagnose</strong>.</li>
+</ol>
+<p>Maya is the useful case: she is in neither group, and still cannot see the item. Once Available For has an entry, everyone else is shut out.</p>
+<div class="step" id="uc2-step6"><h2><span class="num">6</span>Build the flow</h2><label class="done"><input type="checkbox" data-k="uc2-s6" data-step="uc2"> Done</label></div>
+<p>Create the flow <code>Nova - Software access</code> with <strong>Run As</strong> set to System User and the Service Catalog trigger. Then add these steps:</p>
+<ol>
+<li><strong>Get Catalog Variables.</strong> Set <strong>Submitted Request</strong> to Trigger &gt; Requested Item Record and <strong>Template Catalog Item</strong> to Request Software Access. Select software_type and software_name.</li>
+<li><strong>Ask For Approval.</strong>
+<ul>
+<li><strong>Record:</strong> Trigger &gt; Requested Item Record</li>
+<li><strong>Approve when:</strong> Anyone approves, with the pill Requested Item Record &gt; Requested for &gt; Manager</li>
+<li>Add an <strong>OR</strong> rule set, <strong>Reject when:</strong> Anyone rejects, with the same pill</li>
+</ul>
+</li>
+<li><strong>If</strong> Approval State (from step 2) is not Approved:
+<ol>
+<li><strong>Update Record:</strong> set the RITM’s State to Closed Incomplete.</li>
+<li><strong>End Flow.</strong></li>
+</ol>
+</li>
+<li><strong>If</strong> software_type (from step 1) is developer_tool: add <strong>Create Catalog Task</strong> with Assignment group Nova Security, <strong>Wait</strong> ticked, and all variables selected.</li>
+<li><strong>Else:</strong> add <strong>Create Catalog Task</strong> with Assignment group Nova App Support, <strong>Wait</strong> ticked, and all variables selected.</li>
+<li><strong>Update Record:</strong> set the RITM’s State to Closed Complete.</li>
+</ol>
+<p>Save, activate, and set this flow on the item’s <strong>Process Engine</strong> tab.</p>
+<p>The reject rule matters. With only an approve rule, a rejection does not come back as Rejected. Step 3 deals with every “no” early, so the rest of the flow handles only approved requests.</p>
+<div class="step" id="uc2-step7"><h2><span class="num">7</span>Test the approval</h2><label class="done"><input type="checkbox" data-k="uc2-s7" data-step="uc2"> Done</label></div>
+<ol>
+<li>As Ben, order a Developer tool with an end date next month and a full business reason.</li>
+<li>As Asha, open <code>/sp</code>, select <strong>Approvals</strong>, and approve it.</li>
+<li>As admin, open the RITM. It has one task, assigned to Nova Security.</li>
+<li>Order again with Business app and approve. The task goes to Nova App Support.</li>
+<li>Order once more and reject it as Asha. There is no task, and the RITM is Closed Incomplete.</li>
+<li>Run the remaining acceptance tests in the brief.</li>
+</ol>
+<p class="next"><a href="#uc3">Next: Team equipment</a></p></section>
+<section class="page" id="uc3"><p class="level">Use case 3 · Hard</p><h1>Team equipment</h1><nav class="tabs" aria-label="Team equipment"><a href="#uc3" aria-current="page">Brief</a><a href="#uc3-build">Build steps</a></nav><p>An employee orders several pieces of equipment in one request. The form fills in user details and prices from the server, Finance approves large orders, and the task goes to the IT team for the chosen office.</p>
+<h3>Requirements</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Create the item Request Team Equipment in IT Services, available to Nova Employees</td>
+<td>sc_cat_item, user criteria</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Create a reusable single-row set for contact details</td>
+<td>Variable set</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Create a multi-row set for the equipment list, at most 4 rows</td>
+<td>Multi-row variable set, <code>max_rows=4</code></td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Keep prices, office groups and calculations in one server class</td>
+<td>Script include NovaCatalogUtils</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Let client scripts call that class</td>
+<td>Script include NovaCatalogAjax, Glide AJAX enabled</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Fill in Department and Manager when Requested for changes</td>
+<td>onChange client script, GlideAjax</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Fill in Unit price and Line total inside each row</td>
+<td>onChange client scripts on the multi-row set</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Block an empty list or a repeated item, then set the total</td>
+<td>onSubmit client script</td>
+</tr>
+<tr>
+<td>3.9</td>
+<td>Recalculate the total on the server and find the IT group name</td>
+<td>Custom action with a Script step</td>
+</tr>
+<tr>
+<td>3.10</td>
+<td>The manager approves; Nova Finance also approves when the total is above 3,000</td>
+<td>Two Ask For Approval actions</td>
+</tr>
+<tr>
+<td>3.11</td>
+<td>Assign the task to the IT group that matches Deliver to office</td>
+<td>Look Up Record, Create Catalog Task</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Item variables</h3>
+<p>The containers must end before the multi-row set, because a multi-row set does not display inside a container.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Container Start</td>
+<td>Requester details</td>
+<td>requester_start</td>
+<td>No</td>
+<td>Layout: 2 columns wide</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Requested For</td>
+<td>Requested for</td>
+<td>requested_for</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>120</td>
+<td>Single Line Text</td>
+<td>Department</td>
+<td>department</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Container Split</td>
+<td></td>
+<td>requester_split</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>140</td>
+<td>Single Line Text</td>
+<td>Manager</td>
+<td>manager_name</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+<tr>
+<td>150</td>
+<td>Select Box</td>
+<td>Deliver to office</td>
+<td>delivery_office</td>
+<td>Yes</td>
+<td>sydney, bengaluru</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Container End</td>
+<td></td>
+<td>requester_end</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>200</td>
+<td>Variable set</td>
+<td>Nova Delivery Contact</td>
+<td>nova_delivery_contact</td>
+<td></td>
+<td>Single row</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Variable set</td>
+<td>Equipment list</td>
+<td>equipment_list</td>
+<td></td>
+<td>Multi row</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Multi Line Text</td>
+<td>Business reason</td>
+<td>business_reason</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>500</td>
+<td>Single Line Text</td>
+<td>Estimated total</td>
+<td>total_cost</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Variables inside the sets</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nova Delivery Contact</td>
+<td>100</td>
+<td>Single Line Text</td>
+<td>Contact phone</td>
+<td>contact_phone</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Nova Delivery Contact</td>
+<td>200</td>
+<td>Multi Line Text</td>
+<td>Delivery notes</td>
+<td>delivery_notes</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>Equipment list</td>
+<td>100</td>
+<td>Select Box</td>
+<td>Item</td>
+<td>item</td>
+<td>Yes</td>
+<td>laptop, monitor, dock, headset</td>
+</tr>
+<tr>
+<td>Equipment list</td>
+<td>200</td>
+<td>Single Line Text</td>
+<td>Quantity</td>
+<td>quantity</td>
+<td>Yes</td>
+<td>Whole number, 1 to 10</td>
+</tr>
+<tr>
+<td>Equipment list</td>
+<td>300</td>
+<td>Single Line Text</td>
+<td>Unit price</td>
+<td>unit_price</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+<tr>
+<td>Equipment list</td>
+<td>400</td>
+<td>Single Line Text</td>
+<td>Line total</td>
+<td>line_total</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Price list</h3>
+<p>Prices are made up and live in the script include, not on the form.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Unit price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laptop</td>
+<td>laptop</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>Monitor</td>
+<td>monitor</td>
+<td>350</td>
+</tr>
+<tr>
+<td>Docking station</td>
+<td>dock</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Headset</td>
+<td>headset</td>
+<td>90</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Acceptance tests</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Run as</th>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-A</td>
+<td>Ben Carter</td>
+<td>Open the form</td>
+<td>Department and Manager (Asha Rao) are filled in</td>
+</tr>
+<tr>
+<td>3-B</td>
+<td>Ben Carter</td>
+<td>Add a row: monitor, quantity 2</td>
+<td>Unit price 350, Line total 700</td>
+</tr>
+<tr>
+<td>3-C</td>
+<td>Ben Carter</td>
+<td>Submit with no rows, then with two laptop rows</td>
+<td>Both are refused with a message</td>
+</tr>
+<tr>
+<td>3-D</td>
+<td>Ben, Asha, Priya</td>
+<td>Order 1 laptop and 1 headset to Bengaluru</td>
+<td>Total 1,590, no Finance approval, task goes to Nova IT Bengaluru</td>
+</tr>
+<tr>
+<td>3-E</td>
+<td>Ben, Asha, Ivan, Tom</td>
+<td>Order 2 laptops and 1 monitor to Sydney</td>
+<td>Total 3,350, Finance approves, task goes to Nova IT Sydney</td>
+</tr>
+<tr>
+<td>3-F</td>
+<td>Ben, Asha, Ivan</td>
+<td>Repeat 3-E, but Ivan rejects</td>
+<td>No task, and the RITM is Closed Incomplete</td>
+</tr>
+<tr>
+<td>3-G</td>
+<td>Chen Li</td>
+<td>Search for the item</td>
+<td>Not found</td>
+</tr>
+</tbody>
+</table></div>
+<p class="next"><a href="#uc3-build">Open the build steps</a></p></section>
+<section class="page" id="uc3-build"><p class="level">Use case 3 · Hard</p><h1>Team equipment</h1><nav class="tabs" aria-label="Team equipment"><a href="#uc3">Brief</a><a href="#uc3-build" aria-current="page">Build steps</a></nav><p>By the end, one script include serves both the form and the flow. Take names and values from use case 3 in the <a href="#uc3">brief</a>.</p>
+<div class="step" id="uc3-step1"><h2><span class="num">1</span>Create the server script include</h2><label class="done"><input type="checkbox" data-k="uc3-s1" data-step="uc3"> Done</label></div>
+<p>This class holds the prices, the office groups and the calculations. Keeping them in one place means the form and the flow can never disagree.</p>
+<ol>
+<li>Open <code>sys_script_include.list</code> and select <strong>New</strong>.</li>
+<li>Enter the name <code>NovaCatalogUtils</code>. Leave <strong>Glide AJAX enabled</strong> unticked.</li>
+<li>Replace the script with this one and submit:</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">var NovaCatalogUtils = Class.create();
+NovaCatalogUtils.prototype = {
+    initialize: function() {
+        this.PRICES = { laptop: 1500, monitor: 350, dock: 200, headset: 90 };
+        this.FINANCE_LIMIT = 3000;
+        this.IT_GROUPS = {
+            sydney: 'Nova IT Sydney',
+            bengaluru: 'Nova IT Bengaluru'
+        };
+    },
+
+    getUnitPrice: function(item) {
+        return this.PRICES[item] || 0;
+    },
+
+    getUserDetails: function(userId) {
+        var details = { found: false, department: '', manager: '' };
+        var user = new GlideRecord('sys_user');
+        if (userId &amp;&amp; user.get(userId)) {
+            details.found = true;
+            details.department = user.getDisplayValue('department');
+            details.manager = user.getDisplayValue('manager');
+        }
+        return details;
+    },
+
+    getItGroupName: function(office) {
+        return this.IT_GROUPS[office] || '';
+    },
+
+    parseRows: function(value) {
+        var text = String(value || '');
+        return text ? JSON.parse(text) : [];
+    },
+
+    evaluateEquipment: function(ritmId) {
+        var ritm = new GlideRecord('sc_req_item');
+        if (!ritm.get(ritmId)) {
+            throw new Error('Requested item not found: ' + ritmId);
+        }
+        var rows = this.parseRows(ritm.variables.equipment_list);
+        var total = 0;
+        var lines = [];
+        for (var i = 0; i &lt; rows.length; i++) {
+            var quantity = parseInt(rows[i].quantity, 10) || 0;
+            var lineTotal = quantity * this.getUnitPrice(rows[i].item);
+            total += lineTotal;
+            lines.push(quantity + ' x ' + rows[i].item + ' = ' + lineTotal);
+        }
+        return {
+            total: total,
+            needsFinance: total &gt; this.FINANCE_LIMIT,
+            groupName: this.getItGroupName(String(ritm.variables.delivery_office)),
+            summary: lines.join('\n')
+        };
+    },
+
+    type: 'NovaCatalogUtils'
+};
+</code></pre></div>
+<p>A multi-row variable set comes back as a JSON string with one object per row. <code>parseRows</code> turns it into an array you can loop over.</p>
+<div class="step" id="uc3-step2"><h2><span class="num">2</span>Create the client-facing script include</h2><label class="done"><input type="checkbox" data-k="uc3-s2" data-step="uc3"> Done</label></div>
+<p>Client scripts run in the browser and cannot call NovaCatalogUtils directly. This thin class receives their calls and passes them on.</p>
+<ol>
+<li>Create another script include named <code>NovaCatalogAjax</code>.</li>
+<li>Tick <strong>Glide AJAX enabled</strong>. If ServiceNow asks which roles may call it, choose <code>nova_requester</code>.</li>
+<li>Use this script and submit:</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">var NovaCatalogAjax = Class.create();
+NovaCatalogAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    getUserDetails: function() {
+        var userId = this.getParameter('sysparm_user_id');
+        return JSON.stringify(new NovaCatalogUtils().getUserDetails(userId));
+    },
+
+    getUnitPrice: function() {
+        var item = this.getParameter('sysparm_item');
+        return String(new NovaCatalogUtils().getUnitPrice(item));
+    },
+
+    type: 'NovaCatalogAjax'
+});
+</code></pre></div>
+<ol start="4">
+<li>Open the record again and look at the <strong>Access Controls</strong> related list. It should hold one ACL with the operation <strong>execute</strong> and the role <code>nova_requester</code>.</li>
+<li>If there is none, elevate your role to <code>security_admin</code> and create it: type <strong>client_callable_script_include</strong>, operation <strong>execute</strong>, name <code>NovaCatalogAjax</code>, role <code>nova_requester</code>.</li>
+</ol>
+<p>The ACL is the usual reason a GlideAjax call works for an admin and returns nothing for everyone else.</p>
+<div class="step" id="uc3-step3"><h2><span class="num">3</span>Create the item and the variable sets</h2><label class="done"><input type="checkbox" data-k="uc3-s3" data-step="uc3"> Done</label></div>
+<ol>
+<li>Create the item <strong>Request Team Equipment</strong> in IT Services. Add Nova - Employees to <strong>Available For</strong> and Nova - Contractors to <strong>Not Available For</strong>.</li>
+<li>Add the item’s own variables from the brief: orders 100 to 160, then 400 and 500.</li>
+<li>In the <strong>Variable Sets</strong> related list, select <strong>New</strong>, then <strong>Single-Row Variable Set</strong>. Enter the title Nova Delivery Contact, the internal name <code>nova_delivery_contact</code> and order 200. Add its two variables.</li>
+<li>Select <strong>New</strong> again, then <strong>Multi-Row Variable Set</strong>. Enter the title Equipment list, the internal name <code>equipment_list</code> and order 300.</li>
+<li>In the set’s <strong>Variable Set attributes</strong> field, enter <code>max_rows=4</code>.</li>
+<li>Add its four variables, and the choices for item.</li>
+</ol>
+<p>Any other catalog item can now reuse the contact set through <strong>Variable Sets &gt; Edit</strong>.</p>
+<div class="step" id="uc3-step4"><h2><span class="num">4</span>Lock the calculated fields</h2><label class="done"><input type="checkbox" data-k="uc3-s4" data-step="uc3"> Done</label></div>
+<ol>
+<li>On the item, create a UI policy <strong>Lock calculated fields</strong> with no condition. Add actions that set <strong>Read only</strong> to True for department, manager_name and total_cost.</li>
+<li>Open the Equipment list variable set and create a UI policy there too. Set unit_price and line_total to read only.</li>
+</ol>
+<p>Policies and scripts for the columns of a multi-row set belong on the set itself, not on the item.</p>
+<div class="step" id="uc3-step5"><h2><span class="num">5</span>Call the server from the form</h2><label class="done"><input type="checkbox" data-k="uc3-s5" data-step="uc3"> Done</label></div>
+<p>Create this script <strong>on the item</strong>. Name: Fill requester details. UI Type: All. Type: onChange. Variable: requested_for.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    // No isLoading check: the logged-in user is pre-filled, so we want this to run on load too.
+    if (!newValue) {
+        g_form.setValue('department', '');
+        g_form.setValue('manager_name', '');
+        return;
+    }
+    var ga = new GlideAjax('NovaCatalogAjax');
+    ga.addParam('sysparm_name', 'getUserDetails');
+    ga.addParam('sysparm_user_id', newValue);
+    ga.getXMLAnswer(function(answer) {
+        if (!answer) {
+            return;
+        }
+        var details = JSON.parse(answer);
+        g_form.setValue('department', details.department);
+        g_form.setValue('manager_name', details.manager);
+    });
+}
+</code></pre></div>
+<p>Three parts matter in every GlideAjax call:</p>
+<ul>
+<li><code>sysparm_name</code> is the function to run in the script include.</li>
+<li>Every other parameter also starts with <code>sysparm_</code>, and the server reads it with <code>getParameter</code>.</li>
+<li>The answer arrives later, inside the callback. Code written after the call runs before the answer is back.</li>
+</ul>
+<div class="step" id="uc3-step6"><h2><span class="num">6</span>Add the scripts for the rows</h2><label class="done"><input type="checkbox" data-k="uc3-s6" data-step="uc3"> Done</label></div>
+<p>Create these two scripts <strong>on the Equipment list variable set</strong>, with UI Type All.</p>
+<p>Name: Get unit price. Type: onChange. Variable: item.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) {
+        return;
+    }
+    if (!newValue) {
+        g_form.setValue('unit_price', '');
+        g_form.setValue('line_total', '');
+        return;
+    }
+    var ga = new GlideAjax('NovaCatalogAjax');
+    ga.addParam('sysparm_name', 'getUnitPrice');
+    ga.addParam('sysparm_item', newValue);
+    ga.getXMLAnswer(function(answer) {
+        var price = parseInt(answer, 10) || 0;
+        var quantity = parseInt(g_form.getValue('quantity'), 10) || 0;
+        g_form.setValue('unit_price', String(price));
+        g_form.setValue('line_total', String(price * quantity));
+    });
+}
+</code></pre></div>
+<p>Name: Update line total. Type: onChange. Variable: quantity.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+    if (!/^([1-9]|10)$/.test(newValue)) {
+        g_form.setValue('quantity', '');
+        g_form.setValue('line_total', '');
+        g_form.showFieldMsg('quantity', 'Enter a whole number from 1 to 10.', 'error');
+        return;
+    }
+    g_form.hideFieldMsg('quantity', true);
+    var price = parseInt(g_form.getValue('unit_price'), 10) || 0;
+    g_form.setValue('line_total', String(price * parseInt(newValue, 10)));
+}
+</code></pre></div>
+<div class="step" id="uc3-step7"><h2><span class="num">7</span>Check the list on submit</h2><label class="done"><input type="checkbox" data-k="uc3-s7" data-step="uc3"> Done</label></div>
+<p>Create this script <strong>on the item</strong>. Name: Check equipment list. UI Type: All. Type: onSubmit.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onSubmit() {
+    var value = g_form.getValue('equipment_list');
+    var rows = value ? JSON.parse(value) : [];
+    if (rows.length === 0) {
+        g_form.addErrorMessage('Add at least one piece of equipment.');
+        return false;
+    }
+    var seen = {};
+    var total = 0;
+    for (var i = 0; i &lt; rows.length; i++) {
+        if (seen[rows[i].item]) {
+            g_form.addErrorMessage('Each item can appear once. Increase its quantity instead.');
+            return false;
+        }
+        seen[rows[i].item] = true;
+        total += parseInt(rows[i].line_total, 10) || 0;
+    }
+    g_form.setValue('total_cost', String(total));
+    return true;
+}
+</code></pre></div>
+<p><strong>Check:</strong> as Ben, open the form in the portal and run tests 3-A to 3-C now. Fix the form before building the flow.</p>
+<div class="step" id="uc3-step8"><h2><span class="num">8</span>Build the custom action</h2><label class="done"><input type="checkbox" data-k="uc3-s8" data-step="uc3"> Done</label></div>
+<p>The flow needs the total, the Finance decision and the group name. A custom action gets all three from NovaCatalogUtils.</p>
+<ol>
+<li>In Workflow Studio, select <strong>New &gt; Action</strong> and name it <code>Nova - Evaluate equipment request</code>.</li>
+<li>In <strong>Inputs</strong>, create one input: label Requested item ID, name <code>ritm_id</code>, type String, mandatory.</li>
+<li>Select the <strong>+</strong> below Inputs and add a <strong>Script</strong> step.</li>
+<li>In the step’s <strong>Input Variables</strong>, add <code>ritm_id</code> and drag in the action’s ritm_id pill.</li>
+<li>In the step’s <strong>Output Variables</strong>, add:
+<ul>
+<li><code>total</code>, type Integer</li>
+<li><code>needs_finance</code>, type True/False</li>
+<li><code>group_name</code>, type String</li>
+<li><code>summary</code>, type String</li>
+</ul>
+</li>
+<li>Enter this script:</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">(function execute(inputs, outputs) {
+    var result = new global.NovaCatalogUtils().evaluateEquipment(inputs.ritm_id);
+    outputs.total = result.total;
+    outputs.needs_finance = result.needsFinance;
+    outputs.group_name = result.groupName;
+    outputs.summary = result.summary;
+})(inputs, outputs);
+</code></pre></div>
+<ol start="7">
+<li>Open the action’s own <strong>Outputs</strong> section. Create the same four outputs, save, and drag the matching Script step pill into each one.</li>
+<li>Select <strong>Test</strong> and enter the sys_id of a RITM from this item. Check the four values.</li>
+<li>Select <strong>Publish</strong>. An unpublished action cannot be used in a flow.</li>
+</ol>
+<p>The server works out the total again instead of trusting total_cost, because a user can change browser values.</p>
+<div class="step" id="uc3-step9"><h2><span class="num">9</span>Build the flow</h2><label class="done"><input type="checkbox" data-k="uc3-s9" data-step="uc3"> Done</label></div>
+<p>Create <code>Nova - Team equipment</code> with <strong>Run As</strong> set to System User and the Service Catalog trigger. Then add:</p>
+<ol>
+<li><strong>Nova - Evaluate equipment request.</strong> Drag Trigger &gt; Requested Item Record &gt; Sys ID into ritm_id.</li>
+<li><strong>Ask For Approval</strong> by the manager, with approve and reject rules as in use case 2.</li>
+<li><strong>If</strong> its Approval State is not Approved: <strong>Update Record</strong> to Closed Incomplete, then <strong>End Flow</strong>.</li>
+<li><strong>If</strong> needs_finance (from step 1) is True:
+<ol>
+<li><strong>Ask For Approval</strong> with the group Nova Finance: Anyone approves, OR Anyone rejects.</li>
+<li><strong>If</strong> that Approval State is not Approved: <strong>Update Record</strong> to Closed Incomplete, then <strong>End Flow</strong>.</li>
+</ol>
+</li>
+<li><strong>Look Up Record.</strong> Table: Group. Condition: Name is the group_name pill from step 1.</li>
+<li><strong>Create Catalog Task.</strong> Set Assignment group to the Group Record pill from step 5. Put the summary pill in Description. Select all the variables and tick <strong>Wait</strong>.</li>
+<li><strong>Update Record:</strong> set the RITM to Closed Complete.</li>
+</ol>
+<p>Step 5 is what makes the assignment follow the variable. A new office needs only one new line in NovaCatalogUtils, and no flow change.</p>
+<p>Save, activate, and set the flow on the item. Then run tests 3-D to 3-G.</p>
+<p class="next"><a href="#uc4">Next: New starter onboarding</a></p></section>
+<section class="page" id="uc4"><p class="level">Use case 4 · Expert</p><h1>New starter onboarding</h1><nav class="tabs" aria-label="New starter onboarding"><a href="#uc4" aria-current="page">Brief</a><a href="#uc4-build">Build steps</a></nav><p>HR submits one form for a new starter, and up to six tasks across five teams follow from it. It repeats the earlier skills with less help and adds parallel and series tasks.</p>
+<h3>Flow</h3>
+<figure class="flow"><svg viewBox="0 0 760 500" role="img" aria-label="Onboarding flow: approvals, then three parallel tasks, then three series tasks"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs><rect class="band" x="12" y="176" width="736" height="108" rx="8"/><rect class="band" x="12" y="316" width="736" height="108" rx="8"/><path class="ln" d="M178 116H200" marker-end="url(#ar)"/><path class="ln" d="M368 116H390" marker-end="url(#ar)"/><path class="ln" d="M558 116H580" marker-end="url(#ar)"/><path class="ln" d="M474 88V52" marker-end="url(#ar)"/><path class="ln" d="M664 88V52" marker-end="url(#ar)"/><path class="ln" d="M664 144V176" marker-end="url(#ar)"/><path class="ln" d="M380 284V316" marker-end="url(#ar)"/><path class="ln" d="M244 380H268" marker-end="url(#ar)"/><path class="ln" d="M492 380H516" marker-end="url(#ar)"/><path class="ln" d="M380 424V448" marker-end="url(#ar)"/><rect class="b " x="390" y="12" width="358" height="40" rx="6"/><text class="n" x="569.0" y="37.0">RITM Closed Incomplete, flow ends</text><text class="s l" x="484" y="74">rejected</text><text class="s l" x="674" y="74">rejected</text><rect class="b " x="12" y="88" width="166" height="56" rx="6"/><text class="n" x="95.0" y="112">HR submits form</text><text class="s" x="95.0" y="130">one starter per RITM</text><rect class="b " x="202" y="88" width="166" height="56" rx="6"/><text class="n" x="285.0" y="112">Build the plan</text><text class="s" x="285.0" y="130">custom action</text><rect class="b " x="392" y="88" width="166" height="56" rx="6"/><text class="n" x="475.0" y="112">Manager approves</text><text class="s" x="475.0" y="130">chosen line manager</text><rect class="b " x="582" y="88" width="166" height="56" rx="6"/><text class="n" x="665.0" y="112">Security approves</text><text class="s" x="665.0" y="130">only if admin access</text><text class="h" x="28" y="199">In parallel: all start together, the flow waits for all three</text><text class="h" x="28" y="339">In series: each starts when the one before it closes</text><rect class="b " x="28" y="212" width="214" height="56" rx="6"/><text class="n" x="135.0" y="236">Prepare the laptop</text><text class="s" x="135.0" y="254">IT group for the office</text><rect class="b " x="270" y="212" width="214" height="56" rx="6"/><text class="n" x="377.0" y="236">Set up the desk</text><text class="s" x="377.0" y="254">Nova Facilities</text><rect class="b " x="518" y="212" width="214" height="56" rx="6"/><text class="n" x="625.0" y="236">Create app accounts</text><text class="s" x="625.0" y="254">Nova App Support</text><rect class="b " x="28" y="352" width="214" height="56" rx="6"/><text class="n" x="135.0" y="376">Set up workstation</text><text class="s" x="135.0" y="394">IT group for the office</text><rect class="b " x="270" y="352" width="214" height="56" rx="6"/><text class="n" x="377.0" y="376">Issue the badge</text><text class="s" x="377.0" y="394">Nova Security</text><rect class="b " x="518" y="352" width="214" height="56" rx="6"/><text class="n" x="625.0" y="376">Day-one orientation</text><text class="s" x="625.0" y="394">Nova HR</text><rect class="b end" x="260" y="448" width="240" height="40" rx="6"/><text class="n" x="380.0" y="473.0">RITM Closed Complete</text></svg></figure>
+<p>RITM Closed Incomplete, flow ends<br />
+rejected<br />
+rejected<br />
+HR submits form · one starter per RITM<br />
+Build the plan · custom action<br />
+Manager approves · chosen line manager<br />
+Security approves · only if admin access<br />
+In parallel: all start together, the flow waits for all three<br />
+Prepare the laptop · IT group for the office<br />
+Set up the desk · Nova Facilities<br />
+Create app accounts · Nova App Support<br />
+In series: each starts when the one before it closes<br />
+Set up workstation · IT group for the office<br />
+Issue the badge · Nova Security<br />
+Day-one orientation · Nova HR<br />
+RITM Closed Complete</p>
+<h3>Requirements</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>Create the item New Starter Onboarding in People Services, available to Nova HR only</td>
+<td>sc_cat_item, user criteria</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Two containers: Starter details and Workplace</td>
+<td>Container Start, Split, End</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>List the applications needed, one per row</td>
+<td>Multi-row variable set</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Show Laptop type only when a laptop is needed</td>
+<td>Catalog UI policy</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Reject a past Start date and warn when it is under 5 days away</td>
+<td>onChange client script</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Fill in Department from the chosen line manager</td>
+<td>GlideAjax, reusing NovaCatalogAjax</td>
+</tr>
+<tr>
+<td>4.7</td>
+<td>Block repeated applications</td>
+<td>onSubmit client script</td>
+</tr>
+<tr>
+<td>4.8</td>
+<td>Work out the IT group, the app list and whether Security must approve</td>
+<td>New function in NovaCatalogUtils, custom action</td>
+</tr>
+<tr>
+<td>4.9</td>
+<td>The line manager approves; Nova Security also approves any admin access</td>
+<td>Two Ask For Approval actions</td>
+</tr>
+<tr>
+<td>4.10</td>
+<td>Run the laptop, desk and account tasks in parallel, skipping any not needed</td>
+<td>Do the following in parallel, If</td>
+</tr>
+<tr>
+<td>4.11</td>
+<td>Then run the workstation, badge and orientation tasks in series</td>
+<td>Create Catalog Task with Wait</td>
+</tr>
+<tr>
+<td>4.12</td>
+<td>IT enters an asset tag on the laptop task, and the workstation task shows it</td>
+<td>Variable shared between tasks</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Item variables</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Container Start</td>
+<td>Starter details</td>
+<td>starter_start</td>
+<td>No</td>
+<td>Layout: 2 columns wide</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Single Line Text</td>
+<td>First name</td>
+<td>first_name</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>120</td>
+<td>Single Line Text</td>
+<td>Last name</td>
+<td>last_name</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>130</td>
+<td>Date</td>
+<td>Start date</td>
+<td>start_date</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>140</td>
+<td>Container Split</td>
+<td></td>
+<td>starter_split</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>150</td>
+<td>Reference</td>
+<td>Line manager</td>
+<td>line_manager</td>
+<td>Yes</td>
+<td>Table sys_user, qualifier <code>active=true</code></td>
+</tr>
+<tr>
+<td>160</td>
+<td>Single Line Text</td>
+<td>Department</td>
+<td>department</td>
+<td>No</td>
+<td>Read-only by UI policy</td>
+</tr>
+<tr>
+<td>170</td>
+<td>Select Box</td>
+<td>Office</td>
+<td>office</td>
+<td>Yes</td>
+<td>sydney, bengaluru</td>
+</tr>
+<tr>
+<td>180</td>
+<td>Container End</td>
+<td></td>
+<td>starter_end</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>200</td>
+<td>Container Start</td>
+<td>Workplace</td>
+<td>workplace_start</td>
+<td>No</td>
+<td>Layout: 2 columns wide</td>
+</tr>
+<tr>
+<td>210</td>
+<td>Yes / No</td>
+<td>Needs a laptop?</td>
+<td>needs_laptop</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>220</td>
+<td>Select Box</td>
+<td>Laptop type</td>
+<td>laptop_type</td>
+<td>By UI policy</td>
+<td>standard, developer</td>
+</tr>
+<tr>
+<td>230</td>
+<td>Container Split</td>
+<td></td>
+<td>workplace_split</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>240</td>
+<td>Yes / No</td>
+<td>Needs a desk?</td>
+<td>needs_desk</td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td>250</td>
+<td>Container End</td>
+<td></td>
+<td>workplace_end</td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td>300</td>
+<td>Variable set</td>
+<td>Application access</td>
+<td>app_access</td>
+<td></td>
+<td>Multi row</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Single Line Text</td>
+<td>Laptop asset tag</td>
+<td>asset_tag</td>
+<td>No</td>
+<td>Hidden on the order form, shown on tasks</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Variables inside Application access</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Type</th>
+<th>Question</th>
+<th>Name</th>
+<th>Mandatory</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Select Box</td>
+<td>Application</td>
+<td>application</td>
+<td>Yes</td>
+<td>crm, payroll, reporting, email</td>
+</tr>
+<tr>
+<td>200</td>
+<td>Select Box</td>
+<td>Access level</td>
+<td>access_level</td>
+<td>Yes</td>
+<td>standard, admin</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Single Line Text</td>
+<td>Reason</td>
+<td>reason</td>
+<td>No</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Acceptance tests</h3>
+<p>Use Asha Rao as the line manager in every test.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Run as</th>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4-A</td>
+<td>Hana Sato, then Ben Carter</td>
+<td>Search for the item</td>
+<td>Only Hana finds it</td>
+</tr>
+<tr>
+<td>4-B</td>
+<td>Hana, Asha</td>
+<td>Order for Sydney with a laptop, a desk and email (standard); approve</td>
+<td>No Security approval, and three tasks open at once</td>
+</tr>
+<tr>
+<td>4-C</td>
+<td>Tom Walsh</td>
+<td>On 4-B, enter asset tag LT-1001 and close only the laptop task</td>
+<td>The workstation task does not exist yet</td>
+</tr>
+<tr>
+<td>4-D</td>
+<td>Farid, Grace, then Tom</td>
+<td>Close the other two parallel tasks</td>
+<td>The workstation task appears and shows LT-1001</td>
+</tr>
+<tr>
+<td>4-E</td>
+<td>Tom, Sam, Hana</td>
+<td>Close the three series tasks</td>
+<td>Each appears only after the last closes, then the RITM is Closed Complete</td>
+</tr>
+<tr>
+<td>4-F</td>
+<td>Hana, Asha, Sam</td>
+<td>Order with no laptop and crm (admin); approve</td>
+<td>Sam is asked to approve, and no laptop task is created</td>
+</tr>
+<tr>
+<td>4-G</td>
+<td>Hana, Asha, Sam</td>
+<td>Repeat 4-F, but Sam rejects</td>
+<td>No tasks, and the RITM is Closed Incomplete</td>
+</tr>
+</tbody>
+</table></div>
+<p class="next"><a href="#uc4-build">Open the build steps</a></p></section>
+<section class="page" id="uc4-build"><p class="level">Use case 4 · Expert</p><h1>New starter onboarding</h1><nav class="tabs" aria-label="New starter onboarding"><a href="#uc4">Brief</a><a href="#uc4-build" aria-current="page">Build steps</a></nav><p>By the end, one form drives two approvals, three parallel tasks and three series tasks. The steps are shorter here, because most of the skills are from earlier sections. Take names and values from use case 4 in the <a href="#uc4">brief</a>.</p>
+<div class="step" id="uc4-step1"><h2><span class="num">1</span>Create the item and its criteria</h2><label class="done"><input type="checkbox" data-k="uc4-s1" data-step="uc4"> Done</label></div>
+<ol>
+<li>Create the item <strong>New Starter Onboarding</strong> in Nova Services &gt; People Services.</li>
+<li>Create the user criteria <code>Nova - HR</code> with the group Nova HR, and add it to the item’s <strong>Available For</strong>.</li>
+<li>Add the item variables from the brief, including both containers.</li>
+<li>Create the multi-row set <strong>Application access</strong> with the internal name <code>app_access</code> and order 300, then add its three variables.</li>
+</ol>
+<div class="step" id="uc4-step2"><h2><span class="num">2</span>Add the UI policies</h2><label class="done"><input type="checkbox" data-k="uc4-s2" data-step="uc4"> Done</label></div>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Condition</th>
+<th>Applies on</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show Laptop type</td>
+<td>needs_laptop is Yes</td>
+<td>Catalog item view</td>
+<td>laptop_type: mandatory and visible; Reverse if false ticked</td>
+</tr>
+<tr>
+<td>Lock Department</td>
+<td>None</td>
+<td>Catalog item view</td>
+<td>department: read only</td>
+</tr>
+<tr>
+<td>Hide asset tag on order</td>
+<td>None</td>
+<td>Catalog item view only</td>
+<td>asset_tag: visible False</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the asset tag policy, make sure <strong>Applies on Catalog Tasks</strong> and <strong>Applies on Requested Items</strong> are unticked. The field then stays visible to the IT team on the task.</p>
+<div class="step" id="uc4-step3"><h2><span class="num">3</span>Add the client scripts</h2><label class="done"><input type="checkbox" data-k="uc4-s3" data-step="uc4"> Done</label></div>
+<p>Create all three on the item, with UI Type All.</p>
+<p>Name: Check start date. Type: onChange. Variable: start_date.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || newValue === '') {
+        return;
+    }
+    g_form.hideFieldMsg('start_date', true);
+    // Works for the default yyyy-MM-dd date format.
+    var parts = newValue.split('-');
+    var start = new Date(parts[0], parts[1] - 1, parts[2]);
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var days = Math.round((start - today) / 86400000);
+    if (days &lt; 0) {
+        g_form.setValue('start_date', '');
+        g_form.showFieldMsg('start_date', 'The start date cannot be in the past.', 'error');
+    } else if (days &lt; 5) {
+        g_form.showFieldMsg('start_date', 'Less than 5 days away. Equipment may arrive late.', 'info');
+    }
+}
+</code></pre></div>
+<p>Name: Fill department. Type: onChange. Variable: line_manager. Write this one yourself: copy Fill requester details from use case 3 and remove the two lines that set manager_name. The script include needs no change.</p>
+<p>Name: Check applications. Type: onSubmit.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">function onSubmit() {
+    var value = g_form.getValue('app_access');
+    var rows = value ? JSON.parse(value) : [];
+    var seen = {};
+    for (var i = 0; i &lt; rows.length; i++) {
+        if (seen[rows[i].application]) {
+            g_form.addErrorMessage('Each application can appear only once.');
+            return false;
+        }
+        seen[rows[i].application] = true;
+    }
+    return true;
+}
+</code></pre></div>
+<div class="step" id="uc4-step4"><h2><span class="num">4</span>Extend the script include</h2><label class="done"><input type="checkbox" data-k="uc4-s4" data-step="uc4"> Done</label></div>
+<p>Open <code>NovaCatalogUtils</code> and paste this function just above the line <code>type: 'NovaCatalogUtils'</code>. Keep the comma at the end.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">    buildOnboardingPlan: function(ritmId) {
+        var ritm = new GlideRecord('sc_req_item');
+        if (!ritm.get(ritmId)) {
+            throw new Error('Requested item not found: ' + ritmId);
+        }
+        var rows = this.parseRows(ritm.variables.app_access);
+        var needsSecurity = false;
+        var lines = [];
+        for (var i = 0; i &lt; rows.length; i++) {
+            if (rows[i].access_level == 'admin') {
+                needsSecurity = true;
+            }
+            lines.push(rows[i].application + ' (' + rows[i].access_level + ')');
+        }
+        return {
+            starterName: ritm.variables.first_name + ' ' + ritm.variables.last_name,
+            groupName: this.getItGroupName(String(ritm.variables.office)),
+            appCount: rows.length,
+            appSummary: lines.join('\n'),
+            needsSecurity: needsSecurity
+        };
+    },
+</code></pre></div>
+<div class="step" id="uc4-step5"><h2><span class="num">5</span>Build the custom action</h2><label class="done"><input type="checkbox" data-k="uc4-s5" data-step="uc4"> Done</label></div>
+<p>Create the action <code>Nova - Build onboarding plan</code> the same way as in use case 3, with the input <code>ritm_id</code>. Give both the Script step and the action these outputs:</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starter_name</td>
+<td>String</td>
+</tr>
+<tr>
+<td>group_name</td>
+<td>String</td>
+</tr>
+<tr>
+<td>app_count</td>
+<td>Integer</td>
+</tr>
+<tr>
+<td>app_summary</td>
+<td>String</td>
+</tr>
+<tr>
+<td>needs_security</td>
+<td>True/False</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code class="language-javascript">(function execute(inputs, outputs) {
+    var plan = new global.NovaCatalogUtils().buildOnboardingPlan(inputs.ritm_id);
+    outputs.starter_name = plan.starterName;
+    outputs.group_name = plan.groupName;
+    outputs.app_count = plan.appCount;
+    outputs.app_summary = plan.appSummary;
+    outputs.needs_security = plan.needsSecurity;
+})(inputs, outputs);
+</code></pre></div>
+<p>Map the outputs, then select <strong>Publish</strong>.</p>
+<div class="step" id="uc4-step6"><h2><span class="num">6</span>Build the first half of the flow</h2><label class="done"><input type="checkbox" data-k="uc4-s6" data-step="uc4"> Done</label></div>
+<p>Create <code>Nova - Onboarding</code> with <strong>Run As</strong> set to System User and the Service Catalog trigger.</p>
+<ol>
+<li><strong>Nova - Build onboarding plan</strong>, with the RITM’s Sys ID.</li>
+<li><strong>Get Catalog Variables:</strong> select needs_laptop, needs_desk and line_manager.</li>
+<li><strong>Look Up Record</strong> on Group, where Name is group_name.</li>
+<li><strong>Ask For Approval</strong> by the line_manager pill, with approve and reject rules.</li>
+<li><strong>If</strong> not Approved: <strong>Update Record</strong> to Closed Incomplete, then <strong>End Flow</strong>.</li>
+<li><strong>If</strong> needs_security is True:
+<ol>
+<li><strong>Ask For Approval</strong> by the group Nova Security, with approve and reject rules.</li>
+<li><strong>If</strong> not Approved: <strong>Update Record</strong> to Closed Incomplete, then <strong>End Flow</strong>.</li>
+</ol>
+</li>
+</ol>
+<div class="step" id="uc4-step7"><h2><span class="num">7</span>Add the parallel tasks</h2><label class="done"><input type="checkbox" data-k="uc4-s7" data-step="uc4"> Done</label></div>
+<ol>
+<li>Add the flow logic <strong>Do the following in parallel</strong>.</li>
+<li>Use its <strong>+</strong> icon to create three paths.</li>
+<li>In each path, add an <strong>If</strong>. Inside the If, add <strong>Create Catalog Task</strong> with <strong>Wait</strong> ticked:</li>
+</ol>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>If</th>
+<th>Short description</th>
+<th>Assignment group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>needs_laptop is Yes</td>
+<td>Prepare laptop for [starter_name]</td>
+<td>Group Record from the look-up</td>
+</tr>
+<tr>
+<td>2</td>
+<td>needs_desk is Yes</td>
+<td>Set up desk for [starter_name]</td>
+<td>Nova Facilities</td>
+</tr>
+<tr>
+<td>3</td>
+<td>app_count is greater than 0</td>
+<td>Create accounts for [starter_name]</td>
+<td>Nova App Support</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Replace [starter_name] with the pill from step 1 of the flow.</li>
+<li>On the laptop task, include asset_tag and laptop_type in <strong>Catalog Variables</strong>.</li>
+<li>On the accounts task, put the app_summary pill in <strong>Description</strong>.</li>
+</ol>
+<p>The three tasks open together. The flow moves past the block only when every path has finished. A path whose If is false finishes at once.</p>
+<div class="step" id="uc4-step8"><h2><span class="num">8</span>Add the series tasks</h2><label class="done"><input type="checkbox" data-k="uc4-s8" data-step="uc4"> Done</label></div>
+<p>Below the parallel block, not inside it, add these one under the other. Tick <strong>Wait</strong> on all of them.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Short description</th>
+<th>Assignment group</th>
+<th>Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Set up workstation for [starter_name]</td>
+<td>Group Record from the look-up</td>
+<td>Include asset_tag in Catalog Variables</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Issue badge for [starter_name]</td>
+<td>Nova Security</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Run day-one orientation for [starter_name]</td>
+<td>Nova HR</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then add <strong>Update Record</strong> to set the RITM to Closed Complete. Save, activate, and set the flow on the item.</p>
+<p>Series needs no special block: <strong>Wait</strong> alone makes each task hold back the next. If you clear Wait on these three, they all open at once.</p>
+<div class="step" id="uc4-step9"><h2><span class="num">9</span>Test</h2><label class="done"><input type="checkbox" data-k="uc4-s9" data-step="uc4"> Done</label></div>
+<p>Run tests 4-A to 4-G in order, and keep the RITM open in a second tab as admin. Reload it after each step and watch the <strong>Catalog Tasks</strong> list.</p>
+<p>Test 4-D proves that tasks share data. IT typed the asset tag on one task, it was saved to the RITM’s variable, and the next task shows the same variable.</p>
+<h2>Final check</h2>
+<p>You are ready when you can do these without the guide:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-k="uc4-t1"> Build a new catalog item with a container, a UI policy and a client script</label></li>
+<li class="task"><label><input type="checkbox" data-k="uc4-t2"> Explain why Dana cannot see an item that Ben can</label></li>
+<li class="task"><label><input type="checkbox" data-k="uc4-t3"> Trace one order from REQ to RITM to SCTASK</label></li>
+<li class="task"><label><input type="checkbox" data-k="uc4-t4"> Call a script include from a client script and from a flow</label></li>
+<li class="task"><label><input type="checkbox" data-k="uc4-t5"> Turn two series tasks into parallel tasks, and back again</label></li>
+<li class="task"><label><input type="checkbox" data-k="uc4-t6"> Find out why a flow stopped, using its execution details</label></li>
+</ul>
+<p class="next"><a href="#coverage">See the topics you covered</a></p></section>
+<section class="page" id="coverage"><h1>Topics covered</h1><p>Every topic is taught once, and most are practised again in a later use case.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Learned in</th>
+<th>Practised again in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users, groups and roles</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Catalog, categories, portal visibility</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Catalog item form (sc_cat_item)</td>
+<td>1</td>
+<td>2, 3, 4</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td>1</td>
+<td>2, 3, 4</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>1</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Flow with a Service Catalog trigger</td>
+<td>1</td>
+<td>2, 3, 4</td>
+</tr>
+<tr>
+<td>Requested item and catalog task</td>
+<td>1</td>
+<td>2, 3, 4</td>
+</tr>
+<tr>
+<td>UI policies</td>
+<td>2</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Client scripts: onLoad</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Client scripts: onChange, onSubmit</td>
+<td>2</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>User criteria: Available For</td>
+<td>2</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>User criteria: Not Available For</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Impersonation tests</td>
+<td>1</td>
+<td>2, 3, 4</td>
+</tr>
+<tr>
+<td>Manager approval and rejection</td>
+<td>2</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Group approval</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Task assignment based on a variable</td>
+<td>2</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Single-row variable set</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Multi-row variable set</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Script include</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Script include called from a client script</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Script include called from a custom flow action</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Several tasks on one requested item</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Parallel tasks</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Series tasks</td>
+<td>4</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="page" id="fix"><h1>Fix common problems</h1><p>Find the symptom, then check the causes in the order given.</p>
+<h2>Portal and access</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The catalog is missing from the portal</td>
+<td>Nova Services is in the Catalogs list of the <code>sp</code> portal record</td>
+</tr>
+<tr>
+<td>The category is missing</td>
+<td>It is active, belongs to Nova Services, and holds at least one item the user can see</td>
+</tr>
+<tr>
+<td>The item is missing for everyone</td>
+<td>The item is active, has a catalog and category, and is not hidden on Service Portal</td>
+</tr>
+<tr>
+<td>The item is missing for one user</td>
+<td>User Criteria Diagnostics for that user and item</td>
+</tr>
+<tr>
+<td>A user can see an item they should not</td>
+<td>Available For has an entry, and you are impersonating rather than testing as admin</td>
+</tr>
+<tr>
+<td>A group change has no effect</td>
+<td>End impersonation and impersonate the user again</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Form behaviour</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A client script does not run in the portal</td>
+<td>UI Type is All, the script is active, and the variable is the right one</td>
+</tr>
+<tr>
+<td>GlideAjax works for admin but not for Ben</td>
+<td>The execute ACL on NovaCatalogAjax has the role <code>nova_requester</code>, and Ben has that role</td>
+</tr>
+<tr>
+<td>GlideAjax returns nothing for anyone</td>
+<td>Glide AJAX enabled is ticked, and <code>sysparm_name</code> matches the function name exactly</td>
+</tr>
+<tr>
+<td>The multi-row set does not appear</td>
+<td>It comes after Container End, not inside a container</td>
+</tr>
+<tr>
+<td>Row scripts do not run</td>
+<td>They are on the variable set, not on the item</td>
+</tr>
+<tr>
+<td>A valid date is refused</td>
+<td>The user’s date format is not yyyy-MM-dd</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Flow and tasks</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No task and no approval</td>
+<td>The flow is active and set on the item, and the parent REQ is approved</td>
+</tr>
+<tr>
+<td>The flow stops with an access error</td>
+<td>Run As is System User</td>
+</tr>
+<tr>
+<td>No approval is created</td>
+<td>The user in Requested for has a manager</td>
+</tr>
+<tr>
+<td>The task has no assignment group</td>
+<td>The group name matches NovaCatalogUtils exactly</td>
+</tr>
+<tr>
+<td>The custom action is not listed in the flow</td>
+<td>The action is published</td>
+</tr>
+<tr>
+<td>Series tasks all open at once</td>
+<td>Wait is ticked on each one</td>
+</tr>
+<tr>
+<td>The RITM closes too early</td>
+<td>Wait is ticked on the last task</td>
+</tr>
+<tr>
+<td>A changed flow behaves the old way</td>
+<td>It was activated after the change; running requests keep the old version, so submit a new one</td>
+</tr>
+</tbody>
+</table></div>
+<p>For any flow problem, open the flow, select <strong>Executions</strong>, and open the latest run. The first step with an error shows the values it received.</p>
+<h2>ServiceNow documentation</h2>
+<ul>
+<li><a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/create-catalog-task-flow-designer.html">Create Catalog Task action</a></li>
+<li><a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/get-cat-variables-flow-designer.html">Get Catalog Variables action</a></li>
+<li><a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/ask-approval-flow-designer.html">Ask for Approval action</a></li>
+<li><a href="https://www.servicenow.com/docs/r/zurich/build-workflows/workflow-studio/flow-logic-do-following-in-parallel.html">Do the following in parallel</a></li>
+<li><a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/javascript-step-action-designer.html">Script step in custom actions</a></li>
+<li><a href="https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_ServiceCatalogVariableSets.html">Variable sets and multi-row limits</a></li>
+<li><a href="https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_AppUserCritItemsCat.html">Apply user criteria to items and categories</a></li>
+<li><a href="https://www.servicenow.com/docs/r/zurich/servicenow-platform/service-catalog/debug-user-criteria-cat-item.html">Debug user criteria</a></li>
+<li><a href="https://www.servicenow.com/docs/r/api-reference/scripts/c_ScriptIncludes.html">Script includes</a></li>
+</ul>
+</section>
+</main>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var KEY = 'sn-request-training', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var boxes = [].slice.call(document.querySelectorAll('input[data-k]'));
+  function counts() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var mine = boxes.filter(function (b) { return b.dataset.step === el.dataset.count; });
+      el.textContent = mine.filter(function (b) { return b.checked; }).length + ' of ' + mine.length;
+    });
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', function () {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      counts();
+    });
+  });
+  function show() {
+    var id = location.hash.slice(1);
+    if (id === 'main') { return; }
+    var target = (id && document.getElementById(id)) || document.getElementById('start');
+    var page = target.closest('.page');
+    if (!page) { return; }
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p === page); });
+    var base = page.id.replace('-build', '');
+    document.querySelectorAll('.side nav a').forEach(function (a) {
+      if (a.hash === '#' + base) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+    });
+    if (target === page) { window.scrollTo(0, 0); } else { target.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', show);
+  document.addEventListener('click', function (e) {
+    if (!e.target.matches('.copy')) { return; }
+    var btn = e.target, code = btn.parentNode.querySelector('code');
+    function say(t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, function () { say('Select and copy'); });
+    } else { say('Select and copy'); }
+  });
+  counts();
+  show();
+})();
+</script>
+</body>
+</html>
